@@ -1,21 +1,31 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Производная — интуитивно</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#FBFAF6;color:#17262D}
-header{padding:26px 20px 12px;border-bottom:1px solid #E4E0D6}h1{margin:0 0 6px;font-size:26px}.sub{color:#5b6b73;font-size:14px}
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Производная — интуитивно</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#0a0e1a;color:#e6ecf5}
+header{padding:26px 20px 12px;border-bottom:1px solid #232d45}h1{margin:0 0 6px;font-size:26px}.sub{color:#8b98b3;font-size:14px}
 main{max-width:940px;margin:0 auto;padding:18px}
-h2{font-size:20px;margin:24px 0 10px;color:#17697F}
+h2{font-size:20px;margin:24px 0 10px;color:#60a5fa}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-button{font:inherit;cursor:pointer;border:1px solid #E4E0D6;background:#fff;border-radius:10px;padding:7px 12px}
-button:hover{border-color:#B8471C;color:#B8471C}button.on{background:#17262D;color:#fff;border-color:#17262D}
-.card{background:#fff;border:1px solid #E4E0D6;border-radius:12px;padding:14px;margin-bottom:10px}
-.f{font-family:ui-monospace,Consolas,monospace;font-size:16px;color:#17697F;margin:4px 0}
-.n{font-size:13px;color:#5b6b73}
+button{font:inherit;cursor:pointer;border:1px solid #232d45;background:#141b2d;border-radius:10px;padding:7px 12px}
+button:hover{border-color:#a78bfa;color:#a78bfa}button.on{background:#e6ecf5;color:#141b2d;border-color:#e6ecf5}
+.card{background:#141b2d;border:1px solid #232d45;border-radius:12px;padding:14px;margin-bottom:10px}
+.f{font-family:ui-monospace,Consolas,monospace;font-size:16px;color:#60a5fa;margin:4px 0}
+.n{font-size:13px;color:#8b98b3}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;margin:10px 0}
 input[type=range]{width:200px}
-canvas{display:block;margin:0 auto;background:#fff;border:1px solid #E4E0D6;border-radius:12px}
+canvas{display:block;margin:0 auto;background:#141b2d;border:1px solid #232d45;border-radius:12px}
 .q{font-size:15px;margin-bottom:8px}
-input{font:inherit;padding:8px 10px;border:1px solid #E4E0D6;border-radius:10px;background:#fff}
-.fb{font-size:14px;margin-top:8px;display:none;background:#f4f2ec;border-radius:8px;padding:8px 10px}.fb.show{display:block}
-.ok{color:#2E7D5B;font-weight:600}.bad{color:#B8471C;font-weight:600}
-.score{font-size:14px;color:#5b6b73;margin:6px 0 12px}.score b{color:#17262D}</style></head>
+input{font:inherit;padding:8px 10px;border:1px solid #232d45;border-radius:10px;background:#141b2d}
+.fb{font-size:14px;margin-top:8px;display:none;background:#1a2338;border-radius:8px;padding:8px 10px}.fb.show{display:block}
+.ok{color:#34d399;font-weight:600}.bad{color:#a78bfa;font-weight:600}
+.score{font-size:14px;color:#8b98b3;margin:6px 0 12px}.score b{color:#e6ecf5}
+/* dark theme extras */
+h1{background:linear-gradient(90deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.card{border-radius:12px;transition:transform .15s ease,box-shadow .15s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+button{transition:transform .12s ease,filter .12s ease}
+button:hover{transform:translateY(-1px);filter:brightness(1.15)}
+button:active{transform:translateY(0)}
+input,select{transition:border-color .12s ease,box-shadow .12s ease}
+input:focus,select:focus{outline:none;border-color:#60a5fa;box-shadow:0 0 0 3px rgba(96,165,250,.25)}
+</style></head>
 <body><header><h1>Производная — интуитивно</h1><div class="sub">Скорость изменения, таблица производных, касательная на графике.</div></header>
 <main><div class="tabs" id="tabs"></div><div id="content"></div></main>
 <script>
@@ -47,16 +57,16 @@ function render(){renderTabs();var c=content;c.innerHTML='';
    var y0=f(x0),k=2*x0;
    document.getElementById('res').innerHTML='f(x) = x², f′(x) = 2x. В точке x₀ = '+x0+': f(x₀) = '+y0+', f′(x₀) = <b>'+k+'</b>';
    ctx.clearRect(0,0,W,H);
-   ctx.strokeStyle='#E4E0D6';ctx.lineWidth=1;
+   ctx.strokeStyle='#232d45';ctx.lineWidth=1;
    ctx.beginPath();ctx.moveTo(40,H/2+80);ctx.lineTo(W-20,H/2+80);ctx.stroke();
    ctx.beginPath();ctx.moveTo(W/2-280+80,H-30);ctx.lineTo(W/2-280+80,20);ctx.stroke();
-   ctx.strokeStyle='#17697F';ctx.lineWidth=2;ctx.beginPath();
+   ctx.strokeStyle='#60a5fa';ctx.lineWidth=2;ctx.beginPath();
    for(var px=0;px<=W-80;px++){var x=(px-140)/60;var py=H/2+80-f(x)*60;
     if(px===0)ctx.moveTo(140+px,py);else ctx.lineTo(140+px,py);}
    ctx.stroke();
    var tx0=140+x0*60,ty0=H/2+80-y0*60;
-   ctx.fillStyle='#17262D';ctx.beginPath();ctx.arc(tx0,ty0,5,0,Math.PI*2);ctx.fill();
-   ctx.strokeStyle='#B8471C';ctx.lineWidth=2;ctx.beginPath();
+   ctx.fillStyle='#e6ecf5';ctx.beginPath();ctx.arc(tx0,ty0,5,0,Math.PI*2);ctx.fill();
+   ctx.strokeStyle='#a78bfa';ctx.lineWidth=2;ctx.beginPath();
    for(var px2=0;px2<=W-80;px2++){var x2=(px2-140)/60;var yk=y0+k*(x2-x0);var py2=H/2+80-yk*60;
     if(px2===0)ctx.moveTo(140+px2,py2);else ctx.lineTo(140+px2,py2);}
    ctx.stroke();}
